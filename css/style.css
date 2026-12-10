@@ -1,254 +1,274 @@
+/* =========================================================
+   Mashwar – shared stylesheet (used by every page)
+   Owner: Youssef Essam – ID: 16001942
+   ========================================================= */
 
+/* ---------- 1. Design tokens (same as the Figma style) ---------- */
 :root {
-    --red: #d62828;
-    --red-dark: #a61e1e;
-    --red-soft: #fdecec;
-    --ink: #1c1c1e;
-    --muted: #6b6b70;
-    --line: #e4e4e7;
-    --field: #f1f1f3;
-    --bg: #fafafa;
-    --white: #ffffff;
-    --green: #1f8a4c;
-    --green-soft: #e8f6ee;
-    --radius: 12px;
-    --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
-    --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.1);
+  --red: #d62828;
+  --red-dark: #a61e1e;
+  --red-soft: #fdecec;
+  --ink: #1c1c1e;
+  --muted: #6b6b70;
+  --line: #e4e4e7;
+  --field: #f1f1f3;
+  --bg: #fafafa;
+  --white: #ffffff;
+  --green: #1f8a4c;
+  --green-soft: #e8f6ee;
+  --radius: 12px;
+  --shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+  --shadow-hover: 0 10px 24px rgba(0, 0, 0, 0.1);
+}
+
+/* ---------- 2. Base ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+  color: var(--ink);
+  background: var(--bg);
+  line-height: 1.5;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+main { flex: 1; }
+.container { width: min(1100px, 92%); margin: 0 auto; }
+a { color: var(--red); text-decoration: none; }
+a:hover { text-decoration: underline; }
+h1 { font-size: 2.2rem; line-height: 1.2; }
+h2 { font-size: 1.5rem; margin-bottom: 12px; }
+h3 { font-size: 1.1rem; }
+section { padding: 28px 0; }
+.muted { color: var(--muted); }
+.hidden { display: none !important; }
+
+/* ---------- 3. Header & navigation ---------- */
+.site-header {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { font-weight: 800; font-size: 1.45rem; color: var(--ink); }
+.logo:hover { text-decoration: none; }
+.logo span { color: var(--red); }
+.nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
+.nav-links a {
+  display: block;
+  color: var(--ink);
+  padding: 8px 12px;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: background 0.2s, color 0.2s;
+}
+.nav-links a:hover { background: var(--red-soft); color: var(--red); text-decoration: none; }
+.nav-links a.active { color: var(--red); font-weight: 600; }
+.nav-auth { display: flex; align-items: center; gap: 2px; white-space: nowrap; }
+.nav-user { font-size: 0.95rem; font-weight: 600; padding: 0 6px; }
+.nav-toggle { display: none; background: none; border: 0; font-size: 1.7rem; cursor: pointer; color: var(--ink); }
+
+/* ---------- 4. Buttons ---------- */
+.btn {
+  display: inline-block;
+  background: var(--red);
+  color: var(--white);
+  border: 0;
+  border-radius: 10px;
+  padding: 12px 22px;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  text-align: center;
+  transition: background 0.2s, transform 0.1s;
+}
+.btn:hover { background: var(--red-dark); text-decoration: none; }
+.btn:active { transform: scale(0.98); }
+.btn:disabled { background: #c9c9cc; cursor: not-allowed; }
+.btn-outline { background: var(--white); color: var(--red); border: 2px solid var(--red); }
+.btn-outline:hover { background: var(--red-soft); }
+.btn-small { padding: 8px 14px; font-size: 0.9rem; }
+.btn-block { width: 100%; }
+.nav-links a.btn { color: var(--white); }
+.nav-links a.btn:hover { background: var(--red-dark); color: var(--white); }
+
+/* ---------- 5. Forms ---------- */
+.field { margin-bottom: 16px; }
+label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
+input, select, textarea {
+  width: 100%;
+  padding: 12px 14px;
+  border: 1.5px solid transparent;
+  background: var(--field);
+  border-radius: 10px;
+  font: inherit;
+  color: var(--ink);
+  transition: border-color 0.2s, background 0.2s;
+}
+input:focus, select:focus, textarea:focus { outline: none; border-color: var(--red); background: var(--white); }
+input.invalid, select.invalid, textarea.invalid { border-color: var(--red); background: var(--red-soft); }
+input[type="range"] { padding: 0; background: none; accent-color: var(--red); }
+.error { color: var(--red); font-size: 0.85rem; margin-top: 4px; }
+.error:empty { display: none; }
+.hint { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
+
+.message { padding: 12px 16px; border-radius: 10px; margin-bottom: 16px; font-weight: 500; }
+.message.success { background: var(--green-soft); color: var(--green); }
+.message.fail { background: var(--red-soft); color: var(--red); }
+.message.info { background: #eef2ff; color: #3730a3; }
+
+/* ---------- 6. Cards & grids ---------- */
+.card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px;
+  box-shadow: var(--shadow);
+}
+.card-hover { transition: box-shadow 0.2s, transform 0.2s; }
+.card-hover:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); text-decoration: none; }
+.grid { display: grid; gap: 20px; }
+.grid-2 { grid-template-columns: repeat(2, 1fr); }
+.grid-3 { grid-template-columns: repeat(3, 1fr); }
+.page-head { padding: 40px 0 8px; }
+.page-head p { color: var(--muted); margin-top: 6px; }
+.badge {
+  display: inline-block;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  background: var(--red-soft);
+  color: var(--red);
+}
+.badge.green { background: var(--green-soft); color: var(--green); }
+.badge.grey { background: var(--field); color: var(--muted); }
+.empty { text-align: center; padding: 48px 16px; color: var(--muted); }
+.empty h3 { color: var(--ink); margin-bottom: 6px; }
+
+/* ---------- 7. Home page ---------- */
+.hero { background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%); color: var(--white); padding: 64px 0; }
+.hero-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
+.hero h1 { font-size: 2.6rem; }
+.hero p { opacity: 0.92; font-size: 1.1rem; margin: 14px 0 24px; }
+.stats { display: flex; gap: 36px; flex-wrap: wrap; }
+.stat strong { display: block; font-size: 1.8rem; }
+.stat span { opacity: 0.85; font-size: 0.9rem; }
+.quick-search { color: var(--ink); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2); }
+.quick-search h2 { font-size: 1.25rem; }
+.step-num {
+  width: 38px; height: 38px; border-radius: 50%;
+  background: var(--red-soft); color: var(--red);
+  display: grid; place-items: center; font-weight: 700; margin-bottom: 12px;
+}
+.feature-card { color: var(--ink); display: block; }
+.feature-icon { font-size: 1.8rem; margin-bottom: 8px; }
+.feature-card p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+.owner { font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
+.section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
+
+/* ---------- 8. Login / sign-up ---------- */
+.auth-wrap { display: grid; place-items: center; padding: 40px 16px; }
+.auth-card { width: min(430px, 100%); }
+.auth-card h1 { margin-bottom: 22px; }
+.back-link { display: inline-block; color: var(--ink); font-size: 1.5rem; margin-bottom: 8px; }
+.back-link:hover { color: var(--red); text-decoration: none; }
+.auth-links { display: flex; justify-content: space-between; margin-top: 16px; font-size: 0.92rem; }
+
+/* ---------- 9. Find a ride ---------- */
+.layout-sidebar { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start; }
+.filters { position: sticky; top: 84px; }
+.filters h2 { font-size: 1.15rem; }
+.results-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
+.results-bar select { width: auto; padding: 8px 12px; }
+.ride-card { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; margin-bottom: 14px; }
+.ride-route { font-weight: 700; font-size: 1.08rem; }
+.ride-meta { color: var(--muted); font-size: 0.9rem; margin: 4px 0 8px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
+.ride-price { text-align: right; }
+.ride-price strong { font-size: 1.35rem; display: block; }
+.ride-price small { display: block; color: var(--muted); margin-bottom: 8px; }
+
+/* ---------- 10. Ride details ---------- */
+.detail-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: start; }
+.info-list { list-style: none; }
+.info-list li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.info-list li:last-child { border-bottom: 0; }
+.info-list li span:first-child { color: var(--muted); }
+.info-list li span:last-child { font-weight: 600; text-align: right; }
+.seat-picker { display: flex; align-items: center; gap: 14px; margin: 10px 0; }
+.seat-picker button {
+  width: 42px; height: 42px; border-radius: 50%;
+  border: 1.5px solid var(--line); background: var(--white);
+  font-size: 1.3rem; cursor: pointer; transition: border-color 0.2s, color 0.2s;
+}
+.seat-picker button:hover { border-color: var(--red); color: var(--red); }
+.seat-count { font-size: 1.5rem; font-weight: 700; min-width: 28px; text-align: center; }
+.total { display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 700; margin: 16px 0; }
+.booking-code {
+  font-family: ui-monospace, Consolas, monospace; font-size: 1.3rem; letter-spacing: 2px;
+  background: var(--field); padding: 6px 12px; border-radius: 8px; display: inline-block; margin: 8px 0;
+}
+
+/* ---------- 11. Offer a ride ---------- */
+.my-ride { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
+.my-ride:last-child { border-bottom: 0; }
+
+/* ---------- 12. Fare splitter & My trips ---------- */
+.result-big { font-size: 2.4rem; font-weight: 800; color: var(--red); line-height: 1.1; }
+.saving { margin-top: 14px; padding: 12px 14px; background: var(--green-soft); color: var(--green); border-radius: 10px; font-weight: 600; }
+.trip-actions { display: flex; flex-wrap: wrap; gap: 8px; justify-content: flex-end; align-items: center; }
+.cancel-question { width: 100%; font-weight: 600; text-align: right; }
+
+/* ---------- 13. Weather on the ride page ---------- */
+.stack { display: grid; gap: 24px; }
+.weather-now { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.weather-icon { font-size: 3.4rem; }
+.temp-big { font-size: 3.2rem; font-weight: 800; line-height: 1; }
+.weather-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
+.fact { background: var(--field); border-radius: 10px; padding: 10px 12px; }
+.fact span { display: block; color: var(--muted); font-size: 0.8rem; }
+.fact strong { font-size: 1.05rem; }
+.tip { border-left: 4px solid var(--red); background: var(--red-soft); padding: 12px 16px; border-radius: 0 10px 10px 0; margin-top: 18px; font-weight: 500; }
+.loader { display: inline-block; width: 18px; height: 18px; border: 3px solid var(--line); border-top-color: var(--red); border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: middle; margin-right: 8px; }
+@keyframes spin { to { transform: rotate(360deg); } }
+pre { background: var(--ink); color: #e5e5e5; padding: 14px; border-radius: 10px; overflow: auto; font-size: 0.8rem; max-height: 320px; margin-top: 10px; }
+details { margin-top: 18px; }
+details summary { cursor: pointer; font-weight: 600; color: var(--red); }
+
+/* ---------- 14. Footer ---------- */
+.site-footer { background: var(--ink); color: #bdbdc2; padding: 22px 0; margin-top: 40px; font-size: 0.9rem; }
+.site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+.site-footer a { color: var(--white); }
+
+/* ---------- 15. Phones & tablets ---------- */
+@media (max-width: 1000px) {
+  .nav-toggle { display: block; }
+  .nav-links {
+    display: none;
+    position: absolute; top: 64px; left: 0; right: 0;
+    flex-direction: column; align-items: stretch;
+    background: var(--white); padding: 10px 4% 16px;
+    border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
   }
-  
-  * { box-sizing: border-box; margin: 0; padding: 0; }
-  
-  body {
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
-    color: var(--ink);
-    background: var(--bg);
-    line-height: 1.5;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-  
-  main { flex: 1; }
-  .container { width: min(1100px, 92%); margin: 0 auto; }
-  a { color: var(--red); text-decoration: none; }
-  a:hover { text-decoration: underline; }
-  h1 { font-size: 2.2rem; line-height: 1.2; }
-  h2 { font-size: 1.5rem; margin-bottom: 12px; }
-  h3 { font-size: 1.1rem; }
-  section { padding: 28px 0; }
-  .muted { color: var(--muted); }
-  .hidden { display: none !important; }
-  
-  
-  .site-header {
-    background: var(--white);
-    border-bottom: 1px solid var(--line);
-    position: sticky;
-    top: 0;
-    z-index: 10;
-  }
-  .nav { display: flex; align-items: center; justify-content: space-between; height: 64px; }
-  .logo { font-weight: 800; font-size: 1.45rem; color: var(--ink); }
-  .logo:hover { text-decoration: none; }
-  .logo span { color: var(--red); }
-  .nav-links { display: flex; align-items: center; gap: 4px; list-style: none; }
-  .nav-links a {
-    display: block;
-    color: var(--ink);
-    padding: 8px 12px;
-    border-radius: 8px;
-    font-size: 0.95rem;
-    transition: background 0.2s, color 0.2s;
-  }
-  .nav-links a:hover { background: var(--red-soft); color: var(--red); text-decoration: none; }
-  .nav-links a.active { color: var(--red); font-weight: 600; }
-  .nav-auth { display: flex; align-items: center; gap: 2px; white-space: nowrap; }
-  .nav-user { font-size: 0.95rem; font-weight: 600; padding: 0 6px; }
-  .nav-toggle { display: none; background: none; border: 0; font-size: 1.7rem; cursor: pointer; color: var(--ink); }
-  
-  .btn {
-    display: inline-block;
-    background: var(--red);
-    color: var(--white);
-    border: 0;
-    border-radius: 10px;
-    padding: 12px 22px;
-    font: inherit;
-    font-weight: 600;
-    cursor: pointer;
-    text-align: center;
-    transition: background 0.2s, transform 0.1s;
-  }
-  .btn:hover { background: var(--red-dark); text-decoration: none; }
-  .btn:active { transform: scale(0.98); }
-  .btn:disabled { background: #c9c9cc; cursor: not-allowed; }
-  .btn-outline { background: var(--white); color: var(--red); border: 2px solid var(--red); }
-  .btn-outline:hover { background: var(--red-soft); }
-  .btn-small { padding: 8px 14px; font-size: 0.9rem; }
-  .btn-block { width: 100%; }
-  .nav-links a.btn { color: var(--white); }
-  .nav-links a.btn:hover { background: var(--red-dark); color: var(--white); }
-  
-  
-  .field { margin-bottom: 16px; }
-  label { display: block; font-weight: 600; font-size: 0.9rem; margin-bottom: 6px; }
-  input, select, textarea {
-    width: 100%;
-    padding: 12px 14px;
-    border: 1.5px solid transparent;
-    background: var(--field);
-    border-radius: 10px;
-    font: inherit;
-    color: var(--ink);
-    transition: border-color 0.2s, background 0.2s;
-  }
-  input:focus, select:focus, textarea:focus { outline: none; border-color: var(--red); background: var(--white); }
-  input.invalid, select.invalid, textarea.invalid { border-color: var(--red); background: var(--red-soft); }
-  input[type="range"] { padding: 0; background: none; accent-color: var(--red); }
-  .error { color: var(--red); font-size: 0.85rem; margin-top: 4px; }
-  .error:empty { display: none; }
-  .hint { color: var(--muted); font-size: 0.85rem; margin-top: 4px; }
-  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 0 16px; }
-  
-  .message { padding: 12px 16px; border-radius: 10px; margin-bottom: 16px; font-weight: 500; }
-  .message.success { background: var(--green-soft); color: var(--green); }
-  .message.fail { background: var(--red-soft); color: var(--red); }
-  .message.info { background: #eef2ff; color: #3730a3; }
-  
-  .card {
-    background: var(--white);
-    border: 1px solid var(--line);
-    border-radius: var(--radius);
-    padding: 22px;
-    box-shadow: var(--shadow);
-  }
-  .card-hover { transition: box-shadow 0.2s, transform 0.2s; }
-  .card-hover:hover { box-shadow: var(--shadow-hover); transform: translateY(-3px); text-decoration: none; }
-  .grid { display: grid; gap: 20px; }
-  .grid-2 { grid-template-columns: repeat(2, 1fr); }
-  .grid-3 { grid-template-columns: repeat(3, 1fr); }
-  .page-head { padding: 40px 0 8px; }
-  .page-head p { color: var(--muted); margin-top: 6px; }
-  .badge {
-    display: inline-block;
-    padding: 2px 10px;
-    border-radius: 999px;
-    font-size: 0.78rem;
-    font-weight: 600;
-    background: var(--red-soft);
-    color: var(--red);
-  }
-  .badge.green { background: var(--green-soft); color: var(--green); }
-  .badge.grey { background: var(--field); color: var(--muted); }
-  .empty { text-align: center; padding: 48px 16px; color: var(--muted); }
-  .empty h3 { color: var(--ink); margin-bottom: 6px; }
-  
-  .hero { background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%); color: var(--white); padding: 64px 0; }
-  .hero-inner { display: grid; grid-template-columns: 1.2fr 1fr; gap: 40px; align-items: center; }
-  .hero h1 { font-size: 2.6rem; }
-  .hero p { opacity: 0.92; font-size: 1.1rem; margin: 14px 0 24px; }
-  .stats { display: flex; gap: 36px; flex-wrap: wrap; }
-  .stat strong { display: block; font-size: 1.8rem; }
-  .stat span { opacity: 0.85; font-size: 0.9rem; }
-  .quick-search { color: var(--ink); box-shadow: 0 12px 30px rgba(0, 0, 0, 0.2); }
-  .quick-search h2 { font-size: 1.25rem; }
-  .step-num {
-    width: 38px; height: 38px; border-radius: 50%;
-    background: var(--red-soft); color: var(--red);
-    display: grid; place-items: center; font-weight: 700; margin-bottom: 12px;
-  }
-  .feature-card { color: var(--ink); display: block; }
-  .feature-icon { font-size: 1.8rem; margin-bottom: 8px; }
-  .feature-card p { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
-  .owner { font-size: 0.8rem; color: var(--muted); margin-top: 10px; }
-  .section-head { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; margin-bottom: 12px; }
-  
-  
-  .auth-wrap { display: grid; place-items: center; padding: 40px 16px; }
-  .auth-card { width: min(430px, 100%); }
-  .auth-card h1 { margin-bottom: 22px; }
-  .back-link { display: inline-block; color: var(--ink); font-size: 1.5rem; margin-bottom: 8px; }
-  .back-link:hover { color: var(--red); text-decoration: none; }
-  .auth-links { display: flex; justify-content: space-between; margin-top: 16px; font-size: 0.92rem; }
-  
-  
-  .layout-sidebar { display: grid; grid-template-columns: 280px 1fr; gap: 24px; align-items: start; }
-  .filters { position: sticky; top: 84px; }
-  .filters h2 { font-size: 1.15rem; }
-  .results-bar { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 14px; }
-  .results-bar select { width: auto; padding: 8px 12px; }
-  .ride-card { display: grid; grid-template-columns: 1fr auto; gap: 14px; align-items: center; margin-bottom: 14px; }
-  .ride-route { font-weight: 700; font-size: 1.08rem; }
-  .ride-meta { color: var(--muted); font-size: 0.9rem; margin: 4px 0 8px; display: flex; flex-wrap: wrap; gap: 4px 16px; }
-  .ride-price { text-align: right; }
-  .ride-price strong { font-size: 1.35rem; display: block; }
-  .ride-price small { display: block; color: var(--muted); margin-bottom: 8px; }
-  
-  
-  .detail-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: start; }
-  .info-list { list-style: none; }
-  .info-list li { display: flex; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .info-list li:last-child { border-bottom: 0; }
-  .info-list li span:first-child { color: var(--muted); }
-  .info-list li span:last-child { font-weight: 600; text-align: right; }
-  .seat-picker { display: flex; align-items: center; gap: 14px; margin: 10px 0; }
-  .seat-picker button {
-    width: 42px; height: 42px; border-radius: 50%;
-    border: 1.5px solid var(--line); background: var(--white);
-    font-size: 1.3rem; cursor: pointer; transition: border-color 0.2s, color 0.2s;
-  }
-  .seat-picker button:hover { border-color: var(--red); color: var(--red); }
-  .seat-count { font-size: 1.5rem; font-weight: 700; min-width: 28px; text-align: center; }
-  .total { display: flex; justify-content: space-between; font-size: 1.1rem; font-weight: 700; margin: 16px 0; }
-  .booking-code {
-    font-family: ui-monospace, Consolas, monospace; font-size: 1.3rem; letter-spacing: 2px;
-    background: var(--field); padding: 6px 12px; border-radius: 8px; display: inline-block; margin: 8px 0;
-  }
-  
-  .my-ride { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding: 12px 0; border-bottom: 1px solid var(--line); }
-  .my-ride:last-child { border-bottom: 0; }
-  
-  .stack { display: grid; gap: 24px; }
-  .weather-now { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
-  .weather-icon { font-size: 3.4rem; }
-  .temp-big { font-size: 3.2rem; font-weight: 800; line-height: 1; }
-  .weather-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 18px; }
-  .fact { background: var(--field); border-radius: 10px; padding: 10px 12px; }
-  .fact span { display: block; color: var(--muted); font-size: 0.8rem; }
-  .fact strong { font-size: 1.05rem; }
-  .tip { border-left: 4px solid var(--red); background: var(--red-soft); padding: 12px 16px; border-radius: 0 10px 10px 0; margin-top: 18px; font-weight: 500; }
-  .loader { display: inline-block; width: 18px; height: 18px; border: 3px solid var(--line); border-top-color: var(--red); border-radius: 50%; animation: spin 0.8s linear infinite; vertical-align: middle; margin-right: 8px; }
-  @keyframes spin { to { transform: rotate(360deg); } }
-  pre { background: var(--ink); color: #e5e5e5; padding: 14px; border-radius: 10px; overflow: auto; font-size: 0.8rem; max-height: 320px; margin-top: 10px; }
-  details { margin-top: 18px; }
-  details summary { cursor: pointer; font-weight: 600; color: var(--red); }
-  
-  .site-footer { background: var(--ink); color: #bdbdc2; padding: 22px 0; margin-top: 40px; font-size: 0.9rem; }
-  .site-footer .container { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-  .site-footer a { color: var(--white); }
-  
-  @media (max-width: 880px) {
-    .nav-toggle { display: block; }
-    .nav-links {
-      display: none;
-      position: absolute; top: 64px; left: 0; right: 0;
-      flex-direction: column; align-items: stretch;
-      background: var(--white); padding: 10px 4% 16px;
-      border-bottom: 1px solid var(--line); box-shadow: var(--shadow);
-    }
-    .nav-links.open { display: flex; }
-    .hero-inner, .layout-sidebar, .detail-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
-    .filters { position: static; }
-    .stack { display: contents; }         
-    .weather-card { order: 1; }
-    .hero h1 { font-size: 2rem; }
-    h1 { font-size: 1.8rem; }
-  }
-  @media (max-width: 520px) {
-    .form-row { grid-template-columns: 1fr; }
-    .ride-card { grid-template-columns: 1fr; }
-    .ride-price { text-align: left; }
-    .weather-facts { grid-template-columns: 1fr 1fr; }
-    .stats { gap: 22px; }
-  }
-  
+  .nav-links.open { display: flex; }
+  .hero-inner, .layout-sidebar, .detail-grid, .grid-2, .grid-3 { grid-template-columns: 1fr; }
+  .filters { position: static; }
+  .stack { display: contents; }          /* phone order: trip info, booking, weather */
+  .weather-card { order: 1; }
+  .hero h1 { font-size: 2rem; }
+  h1 { font-size: 1.8rem; }
+}
+@media (max-width: 520px) {
+  .form-row { grid-template-columns: 1fr; }
+  .ride-card { grid-template-columns: 1fr; }
+  .ride-price { text-align: left; }
+  .trip-actions { justify-content: flex-start; }
+  .cancel-question { text-align: left; }
+  .weather-facts { grid-template-columns: 1fr 1fr; }
+  .stats { gap: 22px; }
+}

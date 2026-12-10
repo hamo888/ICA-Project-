@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Find a ride – Mashwar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Feature 2 – Find a Ride | Made by: Youssef Essam – ID: 16001942 -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="logo">Mash<span>war</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="find-ride.html">Find a ride</a></li>
+        <li><a href="offer-ride.html">Offer a ride</a></li>
+        <li><a href="my-trips.html">My trips</a></li>
+        <li><a href="fare.html">Fare splitter</a></li>
+        <li class="nav-auth"><a href="login.html" class="btn btn-small">Log in</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Find a ride</h1>
+      <p>Choose your area and day. The list updates as you change the filters.</p>
+    </div>
+
+    <section class="layout-sidebar">
+      <aside class="card filters">
+        <h2>Filters</h2>
+        <div class="field">
+          <label for="f-area">Area</label>
+          <select id="f-area"></select>
+        </div>
+        <div class="field">
+          <label for="f-dir">Direction</label>
+          <select id="f-dir">
+            <option value="">Both directions</option>
+            <option value="to">To GIU</option>
+            <option value="from">From GIU</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="f-date">Date</label>
+          <input type="date" id="f-date">
+          <p class="error"></p>
+        </div>
+        <div class="field">
+          <label for="f-price">Max price per seat: <span id="f-price-out">150 EGP</span></label>
+          <input type="range" id="f-price" min="20" max="150" step="5" value="150">
+        </div>
+        <button type="button" class="btn btn-outline btn-block" id="f-reset">Clear filters</button>
+      </aside>
+
+      <div>
+        <div class="results-bar">
+          <strong id="result-count">0 rides found</strong>
+          <select id="f-sort" aria-label="Sort rides">
+            <option value="time">Earliest first</option>
+            <option value="price">Cheapest first</option>
+            <option value="seats">Most free seats</option>
+          </select>
+        </div>
+        <div id="ride-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Mashwar · GIU student carpooling · BINF 301 · Team [Team ID]</p>
+      <p>This page: Youssef Essam – ID: 16001942</p>
+    </div>
+  </footer>
+
+  <script src="js/rides-data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/find-ride.js"></script>
+</body>
+</html>
