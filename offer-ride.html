@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Offer a ride – Mashwar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Feature 3 – Offer a Ride | Made by: Yousef Mohammed – ID: 13005454 -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="logo">Mash<span>war</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="find-ride.html">Find a ride</a></li>
+        <li><a href="offer-ride.html">Offer a ride</a></li>
+        <li><a href="my-trips.html">My trips</a></li>
+        <li><a href="fare.html">Fare splitter</a></li>
+        <li class="nav-auth"><a href="login.html" class="btn btn-small">Log in</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>Offer a ride</h1>
+      <p>Driving to GIU anyway? Post your empty seats and share the fuel cost.</p>
+    </div>
+
+    <!-- Shown when nobody is logged in -->
+    <section id="login-needed" class="card empty hidden">
+      <h3>Log in to offer a ride</h3>
+      <p>Only GIU students with an account can post rides.</p>
+      <p style="margin-top:14px"><a href="login.html?next=offer-ride.html" class="btn">Log in</a></p>
+    </section>
+
+    <section id="offer-area" class="detail-grid hidden">
+      <form class="card" id="offer-form" novalidate>
+        <h2>Ride details</h2>
+        <div id="offer-message" class="message hidden"></div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="o-area">Your area</label>
+            <select id="o-area"></select>
+            <p class="error"></p>
+          </div>
+          <div class="field">
+            <label for="o-dir">Direction</label>
+            <select id="o-dir">
+              <option value="to">To GIU</option>
+              <option value="from">From GIU</option>
+            </select>
+            <p class="error"></p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="o-date">Date</label>
+            <input type="date" id="o-date">
+            <p class="error"></p>
+          </div>
+          <div class="field">
+            <label for="o-time">Departure time</label>
+            <input type="time" id="o-time">
+            <p class="error"></p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="o-seats">Free seats (1–4)</label>
+            <input type="number" id="o-seats" min="1" max="4" value="3">
+            <p class="error"></p>
+          </div>
+          <div class="field">
+            <label for="o-price">Price per seat (EGP)</label>
+            <input type="number" id="o-price" min="10" max="200" placeholder="e.g. 50">
+            <p class="hint" id="price-hint">Choose your area to see a suggested price.</p>
+            <p class="error"></p>
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="field">
+            <label for="o-car">Car model</label>
+            <input type="text" id="o-car" placeholder="e.g. Kia Cerato">
+            <p class="error"></p>
+          </div>
+          <div class="field">
+            <label for="o-phone">Mobile number</label>
+            <input type="tel" id="o-phone" placeholder="01xxxxxxxxx">
+            <p class="error"></p>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="o-note">Note for passengers (optional)</label>
+          <textarea id="o-note" rows="2" maxlength="120" placeholder="e.g. Pick-up near the metro station"></textarea>
+          <p class="hint"><span id="note-count">0</span>/120 characters</p>
+        </div>
+
+        <button type="submit" class="btn btn-block">Post ride</button>
+      </form>
+
+      <div class="card">
+        <h2>My offered rides</h2>
+        <div id="my-rides"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Mashwar · GIU student carpooling · BINF 301 · Team [Team ID]</p>
+      <p>This page: Yousef Mohammed – ID: 13005454</p>
+    </div>
+  </footer>
+
+  <script src="js/rides-data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/offer-ride.js"></script>
+</body>
+</html>
