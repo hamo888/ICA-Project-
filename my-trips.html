@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>My trips – Mashwar</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Feature 6 – My Trips | Made by: Youssef Yasser – ID: [Youssef Yasser ID] -->
+  <header class="site-header">
+    <nav class="nav container">
+      <a href="index.html" class="logo">Mash<span>war</span></a>
+      <button class="nav-toggle" aria-label="Open menu" aria-expanded="false">&#9776;</button>
+      <ul class="nav-links">
+        <li><a href="index.html">Home</a></li>
+        <li><a href="find-ride.html">Find a ride</a></li>
+        <li><a href="offer-ride.html">Offer a ride</a></li>
+        <li><a href="my-trips.html">My trips</a></li>
+        <li><a href="fare.html">Fare splitter</a></li>
+        <li class="nav-auth"><a href="login.html" class="btn btn-small">Log in</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <div class="page-head">
+      <h1>My trips</h1>
+      <p>Your booked seats, booking codes and trip history in one place.</p>
+    </div>
+
+    <!-- Shown when nobody is logged in -->
+    <section id="trips-login" class="card empty hidden">
+      <h3>Log in to see your trips</h3>
+      <p>Your bookings are saved to your account.</p>
+      <p style="margin-top:14px"><a href="login.html?next=my-trips.html" class="btn">Log in</a></p>
+    </section>
+
+    <section id="trips-area" class="hidden">
+      <div class="grid grid-3">
+        <div class="card"><p class="muted">Upcoming trips</p><div class="result-big" id="t-count">0</div></div>
+        <div class="card"><p class="muted">Seats booked</p><div class="result-big" id="t-seats">0</div></div>
+        <div class="card"><p class="muted">To pay the drivers</p><div class="result-big" id="t-total">0 EGP</div></div>
+      </div>
+
+      <h2 style="margin-top:32px">Upcoming</h2>
+      <div id="t-upcoming"></div>
+
+      <h2 style="margin-top:32px">Past trips</h2>
+      <div id="t-past"></div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Mashwar · GIU student carpooling · BINF 301 · Team [Team ID]</p>
+      <p>This page: Youssef Yasser – ID: [Youssef Yasser ID]</p>
+    </div>
+  </footer>
+
+  <script src="js/rides-data.js"></script>
+  <script src="js/common.js"></script>
+  <script src="js/my-trips.js"></script>
+</body>
+</html>
